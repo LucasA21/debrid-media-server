@@ -1,0 +1,18 @@
+zurg: v1
+token: "YOUR_REAL_DEBRID_TOKEN_HERE"
+check_for_changes_every_secs: 10
+enable_repair: true
+auto_delete_rar_torrents: true
+directories:
+  # 1. Todo lo que tenga episodios va a la carpeta 'series'
+  series:
+    group_order: 10
+    filters:
+      - has_episodes: true
+
+  # 2. El resto va a la carpeta 'peliculas'
+  peliculas:
+    group_order: 20
+    only_show_the_biggest_file: true # Mantiene la carpeta limpia de archivos basura
+    filters:
+      - regex: /.*/

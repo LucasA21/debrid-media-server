@@ -1,0 +1,11 @@
+{
+    "Trakt": {
+        "client_id": "TU_CLIENT_ID_TRAKT",
+        "client_secret": "TU_CLIENT_SECRET_TRAKT",
+        "access_token": "TU_ACCESS_TOKEN_TRAKT",
+        "refresh_token": "TU_REFRESH_TOKEN_TRAKT",
+        "expires_at": 1771436683,
+        "last_refresh": "2026-02-11T17:44:43.156842+00:00",
+        "redirect_uri": "urn:ietf:wg:oauth:2.0:oob"
+    }
+}

@@ -1,0 +1,441 @@
+{
+    "UI Settings": {
+        "enable_user_system": true,
+        "use_24hour_format": true,
+        "compact_view": true,
+        "enable_phalanx_db": false,
+        "disable_auto_browser": false,
+        "program_logo": "Default",
+        "hide_support_message": false,
+        "recently_added_limit": 5,
+        "recently_upgraded_limit": 5,
+        "upcoming_releases_start_limit": 0,
+        "upcoming_releases_end_limit": 28,
+        "date_format": "%Y-%m-%d",
+        "time_format": "%H:%M:%S"
+    },
+    "Plex": {
+        "url": "http://TU_IP_PLEX:32400",
+        "token": "TU_TOKEN_PLEX",
+        "shows_libraries": "Series",
+        "movie_libraries": "Películas",
+        "update_plex_on_file_discovery": true,
+        "mounted_file_location": "/mnt/zurg",
+        "disable_plex_library_checks": false
+    },
+    "File Management": {
+        "file_collection_management": "Plex",
+        "original_files_path": "/mnt/zurg/__all__",
+        "symlinked_files_path": "/mnt/symlinked",
+        "symlink_organize_by_type": true,
+        "plex_url_for_symlink": "http://TU_IP_PLEX:32400",
+        "plex_token_for_symlink": "TU_TOKEN_PLEX",
+        "symlink_organize_by_resolution": false,
+        "symlink_organize_by_version": false,
+        "symlink_folder_order": "type,version,resolution",
+        "process_non_checking_items": false,
+        "media_server_type": "plex"
+    },
+    "Debrid Provider": {
+        "provider": "RealDebrid",
+        "api_key": "TU_API_KEY_REAL_DEBRID"
+    },
+    "TMDB": {
+        "api_key": "TU_API_KEY_TMDB"
+    },
+    "Staleness Threshold": {
+        "staleness_threshold": 7
+    },
+    "Sync Deletions": {
+        "sync_deletions": true
+    },
+    "Metadata Battery": {
+        "url": "http://localhost:5001"
+    },
+    "Queue": {
+        "queue_sort_order": "None",
+        "sort_by_release_date_desc": false,
+        "content_source_priority": "",
+        "wake_limit": "24",
+        "sleep_duration_minutes": 0.5,
+        "blacklist_final_scrape_delay_hours": 0,
+        "movie_airtime_offset": "0",
+        "episode_airtime_offset": "0",
+        "blacklist_duration": 30,
+        "enable_pause_schedule": false,
+        "pause_start_time": "00:00",
+        "pause_end_time": "00:00",
+        "main_loop_sleep_seconds": 5,
+        "item_process_delay_seconds": 0.0,
+        "pre_release_scrape_days": 0
+    },
+    "Scraping": {
+        "uncached_content_handling": "None",
+        "filter_trash_releases": true,
+        "minimum_scrape_score": 0,
+        "upgrade_similarity_threshold": 0.95,
+        "hybrid_mode": false,
+        "jackett_seeders_only": true,
+        "ultimate_sort_order": "None",
+        "soft_max_size_gb": false,
+        "enable_upgrading": false,
+        "upgrading_percentage_threshold": 0.1,
+        "delayed_upgrade_scrape_days": 0,
+        "enable_upgrading_cleanup": true,
+        "disable_adult": true,
+        "trakt_early_releases": false,
+        "scraper_timeout": 5,
+        "versions": {
+            "Peliculas-1080p": {
+                "resolution_wanted": "==",
+                "resolution_weight": 1,
+                "hdr_weight": 1,
+                "similarity_weight": 10,
+                "similarity_threshold": 0.95,
+                "similarity_threshold_anime": 0.8,
+                "size_weight": 1,
+                "bitrate_weight": 1,
+                "year_match_weight": 6,
+                "preferred_filter_in": [
+                    [
+                        "REMUX",
+                        100
+                    ],
+                    [
+                        "WebDL",
+                        50
+                    ],
+                    [
+                        "Web-DL",
+                        50
+                    ]
+                ],
+                "preferred_filter_out": [
+                    [
+                        "720p",
+                        5
+                    ],
+                    [
+                        "TrueHD",
+                        3
+                    ],
+                    [
+                        "SDR",
+                        5
+                    ]
+                ],
+                "filter_in": [],
+                "filter_out": [
+                    "Telesync",
+                    "3D",
+                    "(?i)\\bHDTS\\b",
+                    "HD-TS",
+                    "\\.TS\\.",
+                    "\\.CAM\\.",
+                    "HDCAM",
+                    "Telecine",
+                    "(?i).*\\bTS\\b$",
+                    "\\bS[0-9]+\\b",
+                    "\\bE[0-9]+\\b",
+                    "Season",
+                    "Complete.",
+                    "EP[0-9]+",
+                    "\u7b2c[0-9]+",
+                    "(?i)\\bS\\d+E\\d+\\b",
+                    "(?i)\\bS\\d+\\b",
+                    "(?i)\\bSeason\\b",
+                    "(?i)\\bComplete\\b",
+                    "(?i)\\bBatch\\b",
+                    "(?i)\\bPack\\b",
+                    "\u7b2c\\d+[\u5b63\u671f\u8bdd]",
+                    "\\bTV\\b"
+                ],
+                "min_size_gb": 0,
+                "max_size_gb": null,
+                "min_bitrate_mbps": 0.01,
+                "max_bitrate_mbps": null,
+                "wake_count": 0,
+                "fallback_version": "None",
+                "anime_filter_mode": "None",
+                "require_physical_release": false,
+                "language_code": "es-MX, en",
+                "enable_hdr": false,
+                "max_resolution": "1080p"
+            },
+            "Series-1080p": {
+                "resolution_wanted": "==",
+                "resolution_weight": 1,
+                "hdr_weight": 1,
+                "similarity_weight": 1,
+                "similarity_threshold": 0.85,
+                "similarity_threshold_anime": 0.8,
+                "size_weight": 1,
+                "bitrate_weight": 1,
+                "year_match_weight": 3,
+                "preferred_filter_in": [
+                    [
+                        "REMUX",
+                        100
+                    ],
+                    [
+                        "WebDL",
+                        50
+                    ],
+                    [
+                        "Web-DL",
+                        50
+                    ]
+                ],
+                "preferred_filter_out": [
+                    [
+                        "720p",
+                        5
+                    ],
+                    [
+                        "TrueHD",
+                        3
+                    ],
+                    [
+                        "SDR",
+                        5
+                    ]
+                ],
+                "filter_in": [],
+                "filter_out": [
+                    "Telesync",
+                    "3D",
+                    "(?i)\\bHDTS\\b",
+                    "HD-TS",
+                    "\\.TS\\.",
+                    "\\.CAM\\.",
+                    "HDCAM",
+                    "Telecine",
+                    "(?i).*\\bTS\\b$"
+                ],
+                "min_size_gb": 0,
+                "max_size_gb": null,
+                "min_bitrate_mbps": 0.01,
+                "max_bitrate_mbps": null,
+                "wake_count": 0,
+                "fallback_version": "None",
+                "anime_filter_mode": "Non-Anime Only",
+                "require_physical_release": false,
+                "language_code": "es-MX, en",
+                "enable_hdr": false,
+                "max_resolution": "1080p",
+                "display_name": "Series-1080"
+            }
+        },
+        "accept_uncached_within_hours": 0
+    },
+    "Trakt": {
+        "client_id": "TU_CLIENT_ID_TRAKT",
+        "client_secret": "TU_CLIENT_SECRET_TRAKT"
+    },
+    "Debug": {
+        "logging_level": "DEBUG",
+        "skip_initial_plex_update": false,
+        "disable_unblacklisting": true,
+        "auto_run_program": false,
+        "disable_initialization": false,
+        "use_symlinks_on_windows": false,
+        "sort_by_uncached_status": false,
+        "enable_plex_removal_caching": true,
+        "content_source_check_period": {
+            "My Plex Watchlist_1": 15.0,
+            "Trakt Lists_1": 15.0,
+            "MDBList_1": 15.0,
+            "MDBList_2": 15.0,
+            "MDBList_3": 15.0
+        },
+        "checking_queue_period": 3600,
+        "rescrape_missing_files": false,
+        "enable_reverse_order_scraping": false,
+        "disable_not_wanted_check": false,
+        "plex_watchlist_removal": true,
+        "plex_watchlist_keep_series": false,
+        "trakt_watchlist_removal": false,
+        "trakt_watchlist_keep_series": false,
+        "symlink_movie_template": "{title} ({year})/{title} ({year}) - {imdb_id} - {version} - ({original_filename})",
+        "symlink_episode_template": "{title} ({year})/Season {season_number:02d}/{title} ({year}) - S{season_number:02d}E{episode_number:02d} - {episode_title} - {imdb_id} - {version} - ({original_filename})",
+        "allow_partial_overseerr_requests": false,
+        "timezone_override": "",
+        "filename_filter_out_list": "",
+        "anime_renaming_using_anidb": true,
+        "enable_separate_anime_folders": false,
+        "enable_separate_documentary_folders": false,
+        "movies_folder_name": "Movies",
+        "tv_shows_folder_name": "TV Shows",
+        "anime_movies_folder_name": "Anime Movies",
+        "anime_tv_shows_folder_name": "Anime TV Shows",
+        "documentary_movies_folder_name": "Documentary Movies",
+        "documentary_tv_shows_folder_name": "Documentary TV Shows",
+        "check_for_updates": true,
+        "disable_content_source_caching": false,
+        "do_not_add_plex_watch_history_items_to_queue": false,
+        "enable_crash_test": false,
+        "enable_library_maintenance_task": false,
+        "enable_detailed_notification_information": false,
+        "enable_granular_version_additions": true,
+        "enable_unmatched_items_check": true,
+        "ignore_wanted_queue_throttling": false,
+        "upgrade_queue_duration_hours": "24",
+        "cinesync_path": "",
+        "emby_jellyfin_url": "",
+        "emby_jellyfin_token": "",
+        "enable_tracemalloc": false,
+        "tracemalloc_sample_rate": 100,
+        "plex_removal_cache_delay_minutes": 360,
+        "emphasize_number_of_items_over_quality": true,
+        "truncate_episode_notifications": false,
+        "apply_to_anime_tv_shows": true,
+        "apply_to_documentary_movies": true,
+        "apply_to_documentary_tv_shows": true,
+        "only_current_file": false,
+        "sanitizer_replacement_character": "_",
+        "max_upgrading_score": 0,
+        "delayed_scrape_based_on_score": false,
+        "delayed_scrape_time_limit": 6,
+        "minimum_scrape_score": 0,
+        "scale_final_scores": false,
+        "use_alternate_scrape_time_strategy": false,
+        "alternate_scrape_time_24h": "00:00",
+        "skip_initial_multi_scrape_for_new_content": false,
+        "unblacklisting_cutoff_date": "",
+        "symlink_organize_by_type": true
+    },
+    "Scrapers": {
+        "Torrentio_1": {
+            "enabled": true,
+            "opts": "",
+            "type": "Torrentio"
+        }
+    },
+    "Content Sources": {
+        "My Plex Watchlist_1": {
+            "enabled": true,
+            "versions": [
+                "Peliculas-1080p",
+                "Series-1080p"
+            ],
+            "media_type": "All",
+            "display_name": "Plex - Watchlist",
+            "allow_specials": true,
+            "custom_symlink_subfolder": "",
+            "cutoff_date": "",
+            "exclude_genres": [],
+            "list_length_limit": "0",
+            "type": "My Plex Watchlist"
+        },
+        "MDBList_1": {
+            "enabled": true,
+            "urls": "https://mdblist.com/lists/TU_LISTA_MDB_1",
+            "versions": [
+                "Peliculas-1080p"
+            ],
+            "media_type": "Movies",
+            "display_name": "Movies - MDB",
+            "allow_specials": false,
+            "custom_symlink_subfolder": "",
+            "cutoff_date": "",
+            "exclude_genres": [],
+            "list_length_limit": "",
+            "type": "MDBList"
+        },
+        "MDBList_2": {
+            "enabled": true,
+            "urls": "https://mdblist.com/lists/TU_LISTA_MDB_2",
+            "versions": [
+                "Peliculas-1080p"
+            ],
+            "media_type": "Movies",
+            "display_name": "Movies2 - MDB",
+            "allow_specials": false,
+            "custom_symlink_subfolder": "",
+            "cutoff_date": "",
+            "exclude_genres": [],
+            "list_length_limit": "",
+            "type": "MDBList"
+        },
+        "MDBList_3": {
+            "enabled": true,
+            "urls": "https://mdblist.com/lists/TU_LISTA_MDB_3",
+            "versions": [
+                "Series-1080p"
+            ],
+            "media_type": "Shows",
+            "display_name": "Series - MDB",
+            "allow_specials": false,
+            "custom_symlink_subfolder": "",
+            "cutoff_date": "",
+            "exclude_genres": [],
+            "list_length_limit": "",
+            "type": "MDBList"
+        }
+    },
+    "Notifications": {
+        "General": {
+            "enabled_content_sources": "",
+            "title": "",
+            "notify_on": {
+                "collected": true,
+                "wanted": false,
+                "scraping": false,
+                "adding": false,
+                "checking": false,
+                "sleeping": false,
+                "unreleased": false,
+                "blacklisted": false,
+                "pending_uncached": false,
+                "upgrading": false,
+                "program_stop": true,
+                "program_crash": true,
+                "program_start": true,
+                "program_pause": true,
+                "program_resume": true,
+                "queue_pause": true,
+                "queue_resume": true,
+                "queue_start": true,
+                "queue_stop": true
+            }
+        }
+    },
+    "Reverse Parser": {
+        "version_terms": {},
+        "default_version": "Peliculas-1080p",
+        "version_order": []
+    },
+    "Subtitle Settings": {
+        "enable_subtitles": false,
+        "apply_to_movies": true,
+        "apply_to_tv_shows": true,
+        "apply_to_anime_movies": true,
+        "apply_to_anime_tv_shows": true,
+        "apply_to_documentary_movies": true,
+        "apply_to_documentary_tv_shows": true,
+        "only_current_file": false,
+        "opensubtitles_username": "",
+        "opensubtitles_password": "",
+        "subtitle_languages": "eng,zho",
+        "include_ai_translated_subtitles": true,
+        "subtitle_providers": [
+            "opensubtitles",
+            "opensubtitlescom",
+            "podnapisi",
+            "tvsubtitles"
+        ],
+        "user_agent": "SubDownloader/1.0 (your-email@example.com)"
+    },
+    "Custom Post-Processing": {
+        "enable_custom_script": false,
+        "custom_script_path": "",
+        "custom_script_args": "{title} {imdb_id}"
+    },
+    "System Load Regulation": {
+        "cpu_threshold_percent": 75,
+        "ram_threshold_percent": 75,
+        "regulation_increase_step_seconds": 1,
+        "regulation_decrease_step_seconds": 1,
+        "regulation_max_sleep_seconds": 60
+    }
+}

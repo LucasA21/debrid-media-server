@@ -1,0 +1,25 @@
+[Unit]
+Description=Rclone Mount para Zurg (Optimizado para Velocidad)
+After=network-online.target
+
+[Service]
+Type=simple
+User=mi_usuario_linux
+Group=mi_grupo_linux
+# REEMPLAZAR: Ajusta la ruta a donde tengas el binario de rclone (which rclone)
+ExecStart=/usr/bin/rclone mount zurg: /home/mi_usuario_linux/cli_debrid/zurg_mount \
+    # REEMPLAZAR: Ajusta la ruta a donde hayas clonado este repo
+    --config /home/mi_usuario_linux/cli_debrid/rclone.conf \
+    --allow-other \
+    --vfs-cache-mode full \
+    --dir-cache-time 5s \
+    --poll-interval 5s \
+    --attr-timeout 5s \
+    --rc \
+    --umask 000
+# REEMPLAZAR: Ajusta la ruta de desmontaje
+ExecStop=/bin/fusermount -uz /home/mi_usuario_linux/cli_debrid/zurg_mount
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
