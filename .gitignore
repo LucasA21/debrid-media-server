@@ -1,28 +1,42 @@
+# ============================================================
 # Sistema Operativo / IDE
+# ============================================================
 .DS_Store
 .vscode/
 .idea/
 Thumbs.db
 *.swp
 
-# Secretos y Variables de Entorno
+# ============================================================
+# SECRETOS Y CREDENCIALES - NUNCA subir al repositorio
+# ============================================================
 .env
+*.env
 
-# Configuración con credenciales o rutas locales
+# Carpeta de variables personales (usuarios y contraseñas)
+variables/
+variables
+
+# Configuración con credenciales personales (token Real-Debrid, rutas locales)
 config.yml
 rclone.conf
 rclone-zurg.service
-config/
-variables
 
-# Directorios de Datos y Runtime
+# Carpeta config (tiene tokens Plex, Trakt, Real-Debrid, TMDB)
+config/
+
+# ============================================================
+# Directorios de Datos y Runtime (generados automáticamente)
+# ============================================================
 zurgdata/
 zurg_mount/
 db_content/
 autobase_storage_v4/
 logs/
 
-# Python (si aplica)
+# ============================================================
+# Python
+# ============================================================
 __pycache__/
 *.pyc
-
+*.pyo

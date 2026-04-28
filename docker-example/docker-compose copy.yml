@@ -1,0 +1,81 @@
+services:
+  zurg:
+    image: ghcr.io/debridmediamanager/zurg-testing:latest
+    container_name: zurg
+    restart: "no"
+    ports:
+      - "9999:9999"
+    volumes:
+      - ./config.yml:/app/config.yml
+      - ./zurgdata:/app/data
+
+  cli_debrid:
+    image: godver3/cli_debrid:main
+    container_name: cli_debrid
+    depends_on:
+      - zurg
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+      - "8888:8888"
+    volumes:
+      - ./db_content:/user/db_content
+      - ./config:/user/config
+      - ./logs:/user/logs
+      - ./autobase_storage_v4:/app/phalanx_db_hyperswarm/autobase_storage_v4
+      - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:shared
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+    restart: "no"
+    tty: true
+    stdin_open: true
+
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    network_mode: host
+    restart: "no"
+    privileged: true 
+    devices:
+      - /dev/dri:/dev/dri 
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Argentina/Buenos_Aires
+      - VERSION=docker
+    volumes:
+      - /home/lk/plex/config:/config
+      - /home/lk/cli_debrid/zurg_mount:/media:shared
+      - /home/lk/plex/transcode:/transcode
+
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: "no"
+    network_mode: "host"
+    privileged: true 
+    user: 1000:1000
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /home/lk/jellyfin/config:/config
+      - /home/lk/jellyfin/cache:/cache
+      - /home/lk/cli_debrid/zurg_mount:/media:shared 
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Argentina/Buenos_Aires
+
+  #bazarr:
+    #image: lscr.io/linuxserver/bazarr:latest
+    #container_name: bazarr
+    #environment:
+      #- PUID=1000
+      #- PGID=1000
+      #- TZ=America/Argentina/Buenos_Aires
+    #volumes:
+      #- /home/lk/bazarr/config:/config
+      #- /home/lk/cli_debrid/zurg_mount:/media:shared
+    #ports:
+      #- 6767:6767
+    #restart: "no"

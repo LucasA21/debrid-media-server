@@ -2,66 +2,108 @@ services:
   zurg:
     image: ghcr.io/debridmediamanager/zurg-testing:latest
     container_name: zurg
-    restart: "no"
+    restart: "unless-stopped"
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
     ports:
       - "9999:9999"
     volumes:
       - ./config.yml:/app/config.yml
       - ./zurgdata:/app/data
+      - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:shared
+    networks:
+      - streaming_net
 
   cli_debrid:
-    image: godver3/cli_debrid:main
+    image: godver3/cli_debrid:dev
     container_name: cli_debrid
-    depends_on:
-      - zurg
+    restart: "unless-stopped"
     ports:
       - "5000:5000"
-      - "5001:5001"
-      - "8888:8888"
+    environment:
+      - PUID=0
+      - PGID=0
+      - UMASK=002
+      - TZ=America/Argentina/Buenos_Aires
     volumes:
       - ./db_content:/user/db_content
       - ./config:/user/config
-      - ./logs:/user/logs
-      - ./autobase_storage_v4:/app/phalanx_db_hyperswarm/autobase_storage_v4
-      - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:shared
-    environment:
-      - TZ=America/Argentina/Buenos_Aires
-    restart: "no"
-    tty: true
-    stdin_open: true
+      - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:shared   
+      - /home/lk/biblioteca:/user/library:rw               
+    networks:
+      - streaming_net
 
   plex:
     image: lscr.io/linuxserver/plex:latest
     container_name: plex
     network_mode: host
-    restart: "no"
     privileged: true 
-    devices:
-      - /dev/dri:/dev/dri 
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=America/Argentina/Buenos_Aires
-      - VERSION=docker
     volumes:
       - /home/lk/plex/config:/config
-      - /home/lk/cli_debrid/zurg_mount:/media:shared
+      - /home/lk/biblioteca:/media:ro
+      - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:ro,shared
       - /home/lk/plex/transcode:/transcode
 
-  #jellyfin:
-   # image: jellyfin/jellyfin:latest
-    #container_name: jellyfin
+  bazarr:
+     image: lscr.io/linuxserver/bazarr:latest
+     container_name: bazarr
+     restart: "unless-stopped"
+     environment:
+      - PUID=0
+      - PGID=0
+      - UMASK=002
+      - TZ=America/Argentina/Buenos_Aires
+     volumes:
+       - /home/lk/bazarr/config:/config
+       - /home/lk/biblioteca:/media:rw
+       - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:ro,shared
+     ports:
+       - "6767:6767"
+     networks:
+       - streaming_net
+
+  #alfred:
+    #image: ghcr.io/pukabyte/alfred:latest
+    #container_name: alfred
+    #hostname: alfred
+    #user: "1000:1000"
     #restart: unless-stopped
-    #network_mode: "host"
-    #privileged: true 
-    #user: 1000:1000
-    #devices:
-    #  - /dev/dri:/dev/dri
-    #volumes:
-    #  - /home/lk/jellyfin/config:/config
-    #  - /home/lk/jellyfin/cache:/cache
-    #  - /home/lk/cli_debrid/zurg_mount:/media:shared 
     #environment:
-    #  - PUID=1000
-    #  - PGID=1000
     #  - TZ=America/Argentina/Buenos_Aires
+    #  - PUID=0
+    #  - PGID=0
+    #  - SYMLINK_DIR=/library
+    #  - TORRENTS_DIR=/mnt/zurg
+    #  - DELETE_BEHAVIOR=files
+    #  - SCAN_INTERVAL=60
+    #ports:
+    #  - "5001:5000"
+    #networks:
+    #  - streaming_net
+    #volumes:
+    #  - /home/lk/alfred/data:/app/data
+    #  - /home/lk/biblioteca:/library:rw 
+    #  - /home/lk/cli_debrid/zurg_mount:/mnt/zurg:rw,shared
+
+networks:
+  streaming_net:
+    driver: bridge
+
+
+  # --- SERVICIOS COMENTADOS (STAGING) ---
+
+  # sonarr:
+  #   image: lscr.io/linuxserver/sonarr:latest
+  #   container_name: sonarr
+  #   networks:
+  #     - streaming_net
+
+  # radarr:
+  #   image: lscr.io/linuxserver/radarr:latest
+  #   container_name: radarr
+  #   networks:
+  #     - streaming_net

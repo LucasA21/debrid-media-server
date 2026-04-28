@@ -1,203 +1,295 @@
-# Ultimate Media Server (Zurg + Rclone + Plex + CLI_DEBRID)
+# 🎬 Media Server Infinito (Zurg + Rclone + CLI_Debrid + Plex + Bazarr)
 
-Este repositorio contiene un despliegue "Battle-tested" para un Media Server infinito basado en la nube.
-Ya viene pre-configurado con reglas de **scraping optimizadas para contenido en Español Latino**, filtrado de calidad 4K y eliminación de "fakes".
+Un servidor de medios completamente automatizado que funciona con Real-Debrid como almacenamiento en la nube. Descarga, organiza y muestra películas y series en Plex, priorizando **audio en Español Latino** y calidad **1080p**.
 
-El objetivo es clonar, poner tus credenciales y desplegar.
-
-## Requisitos Previos
-
-Lo único que necesitas instalar en tu sistema host antes de empezar. El resto corre en Docker.
-
-1.  **Software del Sistema:**
-    - Ubuntu/Debian (o cualquier distro Linux compatible con Docker)
-    - Docker y Docker Compose
-    - `rclone` y `fuse3`:
-      ```bash
-      sudo apt update && sudo apt install rclone fuse3 -y
-      ```
-
-2.  **Cuentas y Tokens Necesarios:**
-    - **Real-Debrid:** Cuenta activa + [API Token](https://real-debrid.com/apitoken).
-    - **Trakt:** Cuenta gratuita + Crear App API (Client ID/Secret).
-    - **TMDB:** Cuenta gratuita + API Key.
+> **¿Qué hace esto?** Conecta tu cuenta de Real-Debrid con Plex. Cuando agregas algo a tu lista, el sistema lo busca, lo descarga automáticamente en Real-Debrid y aparece en tu Plex en minutos. Nunca llena tu disco.
 
 ---
 
-## Guía de Instalación Rápida
+## 📋 Requisitos
 
-Sigue estos pasos para tener todo funcionando en minutos.
+### Software que necesitás instalar en tu máquina
 
-### 1. Clonar el repositorio
+- Linux (Ubuntu/Debian recomendado)
+- [Docker](https://docs.docker.com/engine/install/ubuntu/) y Docker Compose
+- `rclone` y `fuse3`:
 
 ```bash
-git clone <URL_DEL_REPOSITORIO> cli_debrid
+sudo apt update && sudo apt install rclone fuse3 -y
+```
+
+### Cuentas que necesitás crear (todas gratuitas excepto Real-Debrid)
+
+| Servicio | Para qué sirve | Link |
+|---|---|---|
+| **Real-Debrid** (de pago) | Almacenamiento cloud de torrents | [real-debrid.com](https://real-debrid.com) |
+| **Trakt** (gratis) | Gestión de listas y seguimiento | [trakt.tv](https://trakt.tv) |
+| **TMDB** (gratis) | Metadatos de películas y series | [themoviedb.org](https://www.themoviedb.org) |
+
+---
+
+## 🚀 Instalación paso a paso
+
+### Paso 1 — Clonar el repositorio
+
+```bash
+git clone https://github.com/TU_USUARIO/cli_debrid.git
 cd cli_debrid
 ```
 
-### 2. Configurar Archivos (Usando Ejemplos)
+### Paso 2 — Copiar los archivos de configuración
 
-Hemos preparado una carpeta `examples/` con plantillas listas para usar. Solo copia y edita.
-
-#### A. Configuración Principal de Zurg
-
-Copia el archivo de configuración base:
+El repositorio incluye una carpeta `examples/` con plantillas listas. Copiálas y después las editás con tus datos.
 
 ```bash
+# Configuración de Zurg (conexión con Real-Debrid)
 cp examples/config.yml.example config.yml
-```
 
-Edita `config.yml` y reemplaza el valor de `token` con tu **Real-Debrid API Token**.
-
-#### B. Configuración de Rclone
-
-Copia la configuración de rclone:
-
-```bash
+# Configuración de Rclone (montaje de archivos)
 cp examples/rclone.conf.example rclone.conf
-```
 
-_No requiere edición si usas la configuración por defecto (zurg local en puerto 9999)._
-
-#### C. Configuración Avanzada (cli_debrid)
-
-Deje preconfigurado todo mi sistema de `cli_debrid` en la carpeta de ejemplos. Recomiendo copiar mi configuración ya que llegué a un buen resultado luego de prueba y error.
-
-Copia los archivos JSON a la carpeta `config`:
-
-```bash
+# Configuración principal de cli_debrid
 mkdir -p config
-sudo cp examples/config.json.example config/config.json
-sudo cp examples/settings.json.example config/settings.json
+cp examples/config.json.example config/config.json
+cp examples/settings.json.example config/settings.json
 
-# Ajusta los permisos para poder editarlos con tu usuario
+# Ajustar permisos para poder editar los archivos
 sudo chown $USER:$USER config/*.json
 ```
 
-**Importante:** Edita `config/config.json` y `config/settings.json`. Necesitarás poner:
+### Paso 3 — Editar los archivos de configuración
 
-- Tus API Keys de TMDB.
-- Tus Client ID y Secret de Trakt.
-- La URL y Token de tu servidor Plex (si ya tienes uno, sino ver sección Plex abajo).
+#### `config.yml` — Token de Real-Debrid
 
-### 3. Ajuste de Rutas (CRÍTICO)
-
-Por defecto, los archivos asumen una estructura de rutas en Linux. Debes ajustarlas a tu usuario real.
-
-1.  **En `docker-compose.yml`:**
-    Abre el archivo y busca todas las rutas absolutas en la sección `volumes`.
-    - Cambia `/home/lk/` por `/home/TU_USUARIO/` (o la ruta absoluta donde clonaste el repo).
-    - **¡No olvides revisar los volúmenes de Plex también!**
-
-2.  **En `examples/rclone-zurg.service.example`:**
-    Este archivo se usa para montar la unidad de red automáticamente al inicio.
-    - Edita `examples/rclone-zurg.service.example`:
-      - Cambia `User=` y `Group=` a tu usuario y grupo linux (ej. 1000).
-      - Cambia las rutas en `ExecStart` y `ExecStop` para que coincidan con tu instalación real.
-
-### 4. Instalar Servicio de Montaje
-
-Una vez editado el archivo `.service`:
+Abrí el archivo y pegá tu API Token:
 
 ```bash
-# 1. Crear carpeta de montaje
+nano config.yml
+```
+
+Buscá la línea `token:` y reemplazá `YOUR_REAL_DEBRID_TOKEN_HERE` con tu token real.  
+→ Conseguí tu token en: https://real-debrid.com/apitoken
+
+#### `config/config.json` — Claves de API
+
+Abrí el archivo y buscá estas secciones para completar:
+
+```bash
+nano config/config.json
+```
+
+| Sección | Campo | Cómo obtenerlo |
+|---|---|---|
+| `"Plex"` | `"url"` y `"token"` | URL de tu Plex (ej: `http://192.168.1.XX:32400`) y token en Configuración → XML |
+| `"Debrid Provider"` | `"api_key"` | Tu API Token de Real-Debrid |
+| `"TMDB"` | `"api_key"` | Creá una cuenta en TMDB → Configuración → API |
+| `"Trakt"` | `"client_id"` y `"client_secret"` | Creá una app en https://trakt.tv/oauth/applications |
+
+#### `config/settings.json` — Credenciales de Trakt
+
+Completá con los mismos `client_id` y `client_secret` de Trakt.
+
+### Paso 4 — Ajustar las rutas en docker-compose.yml
+
+Abrí `docker-compose.yml` y reemplazá todas las rutas `/home/lk/` con la ruta real de tu usuario:
+
+```bash
+nano docker-compose.yml
+```
+
+Buscá `/home/lk/` y reemplazalo con `/home/TU_USUARIO/` (o la ruta donde clonaste el repo).
+
+> **Tip:** Para saber cuál es tu usuario: `echo $HOME`
+
+### Paso 5 — Instalar el servicio de montaje automático
+
+Este servicio hace que la carpeta de Real-Debrid se monte automáticamente cuando arranca el sistema.
+
+```bash
+# Copiar la plantilla del servicio
+cp examples/rclone-zurg.service.example rclone-zurg.service
+
+# Editar y reemplazar 'lk' con tu usuario real
+nano rclone-zurg.service
+```
+
+Dentro del archivo, cambiá:
+- `User=lk` → `User=TU_USUARIO`
+- `Group=lk` → `Group=TU_USUARIO`
+- Todas las rutas `/home/lk/` → `/home/TU_USUARIO/`
+
+Luego instalálo:
+
+```bash
+# Crear la carpeta de montaje
 mkdir -p zurg_mount
 
-# 2. Instalar el servicio systemd (recuerda renombrarlo al copiarlo)
-sudo cp examples/rclone-zurg.service.example /etc/systemd/system/rclone-zurg.service
+# Instalar el servicio
+sudo cp rclone-zurg.service /etc/systemd/system/rclone-zurg.service
 
-# 3. Recargar y activar
+# Activar e iniciar
 sudo systemctl daemon-reload
 sudo systemctl enable rclone-zurg
 sudo systemctl start rclone-zurg
+
+# Verificar que funcione (deberías ver carpetas Series y Peliculas)
+ls zurg_mount
 ```
 
-Verifica que funcionó con `ls zurg_mount`. Deberías ver las carpetas **`Series`** y **`Peliculas`** (vacías por ahora).
-
-### 5. Iniciar Contenedores
+### Paso 6 — Levantar los contenedores Docker
 
 ```bash
-docker-compose up -d
+docker compose up -d
+```
+
+Verificá que todo esté corriendo:
+
+```bash
+docker compose ps
 ```
 
 ---
 
-## 📺 Gestión de Contenido
+## 📺 Configurar Plex por primera vez
 
-Este sistema permite agregar contenido de dos formas: Automáticamente (via Listas) o Manualmente.
+1. Abrí en tu navegador: `http://localhost:32400/web`
+2. Seguí el asistente de configuración
+3. Cuando te pida agregar bibliotecas:
+   - **Películas** → apuntá a `/media/Peliculas`
+   - **Series** → apuntá a `/media/Series`
+4. ⚠️ **Importante:** En la configuración de cada biblioteca, **desactivá** la opción "Vaciar papelera automáticamente" para evitar que Plex borre metadatos si el montaje falla momentáneamente.
 
-### 1. Agregar Listas de MDBList (Automático)
+---
 
-Para que el sistema descargue automáticamente las películas o series populares, usamos [MDBList](https://mdblist.com/).
+## ➕ Agregar contenido
 
-1.  Ve a `config/config.json`.
-2.  Busca la sección `"Content Sources"`.
-3.  Verás entradas como `MDBList_1`, `MDBList_2`, etc. Configúralas así:
+### Forma automática — Listas MDBList
+
+Configurá listas que se descargan solas en `config/config.json`, sección `"Content Sources"`:
 
 ```json
 "MDBList_1": {
     "enabled": true,
-    "urls": "PEGAR_AQUI_LA_URL_DE_TU_LISTA_MDBLIST",
-    "versions": [
-        "Peliculas-1080p"  // O "Series-1080p" si es una lista de series
-    ],
-    "media_type": "Movies", // "Movies" o "Shows"
-    "display_name": "Nombre de tu Lista",
-    // ... resto de opciones por defecto
+    "urls": "https://mdblist.com/lists/USUARIO/NOMBRE-LISTA",
+    "versions": ["Peliculas-1080p"],
+    "media_type": "Movies",
+    "display_name": "Nombre de mi lista"
 }
 ```
 
-_Nota: Asegúrate de que `media_type` coincida con el tipo de contenido de la lista._
+Buscá listas públicas en [mdblist.com](https://mdblist.com).
 
-Esto tambien se puede hacer con la interfaz de cli_debrid en la pestaña "Content Sources".
+### Forma manual — Desde la interfaz web
 
-### 2. Agregar Series/Películas Manualmente
-
-Si quieres agregar algo específico que no está en tus listas:
-
-1.  Abre la interfaz web de `cli_debrid`: http://localhost:5000
-2.  Ve a la pestaña **Add Media**.
-3.  Escribe el nombre de la película o serie.
-4.  Selecciona el resultado correcto de TMDB.
-5.  El sistema buscará automáticamente la mejor calidad, la descargará a Real-Debrid y aparecerá en tu Plex.
+1. Abrí `http://localhost:5000`
+2. Ir a la pestaña **Add Media**
+3. Escribí el nombre de la película o serie
+4. Seleccioná el resultado correcto
+5. El sistema lo descarga automáticamente y aparece en Plex
 
 ---
 
-## Configuración de Plex (Post-Instalación)
+## 🔄 Actualizar CLI_Debrid desde Docker
 
-El contenedor de Plex está configurado en modo `host`.
-
-1.  **Acceso Inicial:** Abre en tu navegador `http://localhost:32400/web`.
-2.  **Bibliotecas:** Cuando crees las bibliotecas en Plex:
-    - **Películas:** Apunta a la carpeta **`/media/Peliculas`** (dentro del contenedor, esto mapea a tu montaje zurg).
-    - **Series:** Apunta a la carpeta **`/media/Series`**.
-    - **Desactiva** la opción "Empty trash automatically after every scan" (Vaciar papelera automáticamente) en los ajustes de Plex para evitar que borre metadatos si el montaje falla momentáneamente.
-
----
-
-## Optimización Pre-Cargada (Español Latino)
-
-Este servidor ya incluye lógica avanzada para priorizar contenido latino:
-
-- **Prioridad de Audio:** Busca activamente palabras clave como 'Latino', 'Dual', 'Multi', 'Spa', 'Castellano'.
-- **Filtros de Limpieza:** Bloquea CAM, TS, SCR y codecs obsoletos.
-- **Timezone:** Configurado por defecto para `America/Argentina/Buenos_Aires`. Si estás en otra zona, cámbialo en el `docker-compose.yml`.
-
-## Troubleshooting
-
-| Error                                     | Solución                                                                                                                        |
-| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| **"Transport endpoint is not connected"** | Rclone se reinició o cayó. Ejecuta `sudo systemctl restart rclone-zurg`.                                                        |
-| **Plex no ve archivos**                   | Verifica que en `docker-compose.yml` los volúmenes terminen en `:shared` (o `:rshared`) y que rclone corra con `--allow-other`. |
-| **Zurg Error 403**                        | Token de Real-Debrid inválido o expirado. Revisa `config.yml` y asegúrate de que el token sea correcto.                         |
-| **Permisos de Config**                    | Si `cli_debrid` da error al guardar config, asegúrate de haber hecho el `chown` paso 2.C.                                       |
-
-## Mantenimiento
-
-Para reiniciar todo de forma limpia (recomendado si cambias configuración de Zurg):
+Cuando sale una nueva versión de `cli_debrid`, actualizás así:
 
 ```bash
-docker-compose down
-sudo systemctl restart rclone-zurg
-docker-compose up -d
+# Entrar a la carpeta del proyecto
+cd /home/TU_USUARIO/cli_debrid
+
+# Bajar la última imagen del contenedor
+docker compose pull cli_debrid
+
+# Reiniciar solo el contenedor de cli_debrid con la nueva imagen
+docker compose up -d --no-deps cli_debrid
 ```
+
+Para actualizar **todos los contenedores** a la vez:
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+Para ver si hay versiones nuevas disponibles:
+
+```bash
+docker compose images
+```
+
+---
+
+## 🔧 Mantenimiento
+
+### Reinicio completo (recomendado al cambiar configuración de Zurg)
+
+```bash
+docker compose down
+sudo systemctl restart rclone-zurg
+docker compose up -d
+```
+
+### Ver logs en tiempo real
+
+```bash
+# Todos los contenedores
+docker compose logs -f
+
+# Solo cli_debrid
+docker compose logs -f cli_debrid
+
+# Solo zurg
+docker compose logs -f zurg
+```
+
+### Actualizar el repositorio (cuando hay cambios en este repo)
+
+```bash
+cd /home/TU_USUARIO/cli_debrid
+git pull
+```
+
+> Los archivos de configuración personal (`config.yml`, `config/`, `rclone.conf`) están en `.gitignore` y **nunca se sobreescriben** al hacer `git pull`.
+
+---
+
+## 🐛 Solución de Problemas
+
+| Problema | Solución |
+|---|---|
+| `Transport endpoint is not connected` | Rclone se cayó. Ejecutá: `sudo systemctl restart rclone-zurg` |
+| Plex no ve archivos | Verificá que los volúmenes en `docker-compose.yml` terminen en `:shared` o `:rshared` |
+| Error 403 en Zurg | Token de Real-Debrid inválido o expirado. Actualizá en `config.yml` |
+| Error de permisos en config | Ejecutá: `sudo chown $USER:$USER config/*.json` |
+| Contenedor no inicia | Revisá logs con: `docker compose logs NOMBRE_CONTENEDOR` |
+
+---
+
+## 🗂️ Estructura del Repositorio
+
+```
+cli_debrid/
+├── docker-compose.yml          # Definición de todos los servicios Docker
+├── examples/                   # Plantillas de configuración (sin claves reales)
+│   ├── config.yml.example      # Plantilla para Zurg
+│   ├── rclone.conf.example     # Plantilla para Rclone
+│   ├── config.json.example     # Plantilla principal de cli_debrid
+│   ├── settings.json.example   # Plantilla de credenciales Trakt
+│   └── rclone-zurg.service.example # Plantilla del servicio systemd
+├── config.yml                  # ⛔ Tu config real de Zurg (ignorada por git)
+├── rclone.conf                 # ⛔ Tu config real de Rclone (ignorada por git)
+├── config/                     # ⛔ Tu config real de cli_debrid (ignorada por git)
+├── zurg_mount/                 # Punto de montaje de Real-Debrid (generado)
+└── logs/                       # Logs del sistema (generados)
+```
+
+---
+
+## ℹ️ Seguridad
+
+Los siguientes archivos contienen claves personales y están **excluidos del repositorio** vía `.gitignore`:
+- `config.yml` — Token de Real-Debrid
+- `config/` — Tokens de Plex, Trakt, TMDB y Real-Debrid
+- `rclone.conf` — Configuración de Rclone
+- `variables/` — Cualquier archivo de variables personales
+
+**Nunca commitees** estos archivos. Si lo hacés por error, revocá inmediatamente todos tus tokens.
