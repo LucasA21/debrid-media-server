@@ -33,7 +33,7 @@ sudo apt update && sudo apt install rclone fuse3 -y
 ### Paso 1 — Clonar el repositorio
 
 ```bash
-git clone https://github.com/TU_USUARIO/cli_debrid.git
+git clone https://github.com/LucasA21/debrid.git
 cd cli_debrid
 ```
 
